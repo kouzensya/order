@@ -14,9 +14,11 @@
     --paper: #242321; --head: #2f2d29; --head-line: #66563b; --on-bg: #ded6c8; --on-bg-strong: #f8f1e3; --on-bg-sub: #b9ae9b; --on-bg-gold: #c3b18d; --rule: #9d8455; --star: #b89a63;
     --note-bg: #3a352c; --note-line: #67563a; --note-ink: #e9d9b9;
     /* 枠の中 */
-    --card: #fcfbf8; --card-line: #c9b995; --field: #fffdf9; --ink: #252320; --label: #514b40; --sub: #716b60; --line: #d8d0c4; --line2: #e7e0d6;
+    --card: #fcfbf8; --card-line: #c9b995; --field: #fffdf9; --ink: #252320; --label: #514b40; --sub: #5d564a; --line: #d8d0c4; --line2: #e7e0d6;
     --accent: #80683d; --accent-d: #5a4729; --btn-line: #a58b5b; --soft: #eee7d9; --soft-line: #cdbd9d; --focus: #b6a078;
     --warn: #b3261e; --warn-bg: #fdf1ef; --warn-line: #e7b6b1;
+    /* 「まだ終わっていません」「ご住所が必要です」などの、赤ではない案内（金茶。2026-12-22） */
+    --memo-bg: #fff3d9; --memo-line: #c5a367; --memo-ink: #634615;
     --edge: #b9ab91; --edge2: #c9bba5; --tag: #e7dfd1; --off: #a8a091; --mute: #9c958a;
     --item: #fcfbf8; --item2: #f4efe6; --ph: #e6dfd3; --ph2: #f4efe6;
     --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
@@ -35,16 +37,18 @@
   header h1::before { content: "✦  "; font-size: 14px; color: var(--star); }
   header h1::after { content: ""; display: block; width: 100px; height: 1px; background: var(--rule); margin: 16px auto 0; }
   .lead { margin: 0 4px 14px; font-size: 15px; line-height: 2; }
-  .notice { margin: 0 0 14px; padding: 16px; background: var(--note-bg); border: 1px solid var(--note-line); color: var(--note-ink); font-size: 14px; white-space: pre-wrap; }
+  .notice { margin: 0 0 14px; padding: 16px; background: var(--note-bg); border: 1px solid var(--note-line); color: var(--note-ink); font-size: 16px; white-space: pre-wrap; }
   .card { background: var(--card); color: var(--ink); border: 1px solid var(--card-line); padding: 24px 18px 12px; margin: 0 0 20px; box-shadow: 0 8px 22px rgba(0, 0, 0, .13); }
   .card h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); font: 600 19px/1.4 var(--mincho); letter-spacing: .08em; }
   .card h2 .n { flex: none; width: 30px; height: 30px; background: var(--accent); color: #fff; font: 700 14px/30px sans-serif; text-align: center; }
   .fld { margin: 0 0 22px; }
-  .fld > label, .fld > .lbl { display: block; font-weight: 600; font-size: 15px; color: var(--label); margin-bottom: 5px; }
-  .req, .opt { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 3px; font-size: 11px; font-weight: 700; line-height: 18px; vertical-align: 2px; }
+  .fld > label, .fld > .lbl { display: block; font-weight: 600; font-size: 16px; color: var(--label); margin-bottom: 5px; }
+  .req, .opt { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 3px; font-size: 13px; font-weight: 700; line-height: 22px; vertical-align: 1px; }
   .req { background: var(--warn); color: #fff; }
   .opt { background: var(--tag); color: var(--sub); }
-  .hint { margin: 4px 0 0; font-size: 13px; color: var(--sub); line-height: 1.55; }
+  .hint { margin: 4px 0 0; font-size: 15px; color: var(--sub); line-height: 1.6; }
+  .hint.up { margin: 0 0 6px; }       /* 入力欄の上に置く説明 */
+  .hint b { color: var(--label); }
   input[type=text], input[type=tel], input[type=date], select, textarea {
     width: 100%; min-height: 48px; padding: 14px; border: 1px solid var(--edge); border-radius: 0;
     background: var(--field); color: var(--ink); font: inherit; font-size: 16px; appearance: none; -webkit-appearance: none;
@@ -53,7 +57,7 @@
   textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
   input:focus, select:focus, textarea:focus, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--accent); }
   .bad input, .bad select, .bad textarea { border-color: var(--warn); background: var(--warn-bg); }
-  .err { display: none; margin: 5px 0 0; color: var(--warn); font-size: 14px; font-weight: 600; }
+  .err { display: none; margin: 5px 0 0; color: var(--warn); font-size: 16px; font-weight: 700; }
   .bad .err { display: block; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -66,8 +70,8 @@
 
   /* 分類が多いとき：上に分類のボタンを並べ、押すとその分類まで動く */
   .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-  .jump button { min-height: 40px; padding: 6px 13px; border: 1px solid var(--soft-line); border-radius: 20px; background: var(--soft); color: var(--accent-d); font: inherit; font-size: 14px; font-weight: 500; line-height: 1.3; }
-  .jump button small { margin-left: 4px; font-size: 11px; color: var(--sub); }
+  .jump button { min-height: 48px; padding: 8px 14px; border: 1px solid var(--soft-line); border-radius: 24px; background: var(--soft); color: var(--accent-d); font: inherit; font-size: 15px; font-weight: 500; line-height: 1.3; }
+  .jump button small { margin-left: 4px; font-size: 13px; color: var(--sub); }
   .cat, #secItems { scroll-margin-top: 12px; }
   .cat { display: flex; align-items: center; gap: 8px; margin: 20px 0 10px; font: 600 16px/1.4 var(--mincho); letter-spacing: .08em; }
   .cat::before { content: ""; flex: none; width: 4px; height: 17px; border-radius: 2px; background: var(--accent); }
@@ -78,17 +82,17 @@
   .item .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .item .ph.load { background: linear-gradient(100deg, var(--ph) 30%, var(--ph2) 50%, var(--ph) 70%); background-size: 300% 100%; animation: shim 1.4s linear infinite; }
   .item .ph.none { cursor: default; color: var(--mute); font-size: 12px; letter-spacing: .08em; }
-  .item .ph .zm { position: absolute; right: 6px; bottom: 6px; padding: 1px 8px; border-radius: 10px; background: rgba(0, 0, 0, .5); color: #fff; font-size: 11px; line-height: 18px; }
+  .item .ph .zm { position: absolute; right: 6px; bottom: 6px; padding: 1px 10px; border-radius: 12px; background: rgba(0, 0, 0, .7); color: #fff; font-size: 13px; line-height: 22px; }
   @keyframes shim { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   @media (prefers-reduced-motion: reduce) { .item .ph.load { animation: none; } }
   .item .b { display: flex; flex-direction: column; flex: 1; padding: 10px 10px 12px; }
   .item .nm { margin: 0; font: 600 15px/1.45 var(--mincho); word-break: break-word; }
   .item .pr { margin: 2px 0 0; font-size: 16px; font-weight: 700; color: var(--accent); }
-  .item .pr small { font-size: 11px; font-weight: 500; color: var(--sub); margin-left: 2px; }
-  .item .ds { margin: 5px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--sub); white-space: pre-wrap; word-break: break-word; }
-  .item .cl { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--accent-d); word-break: break-word; }
+  .item .pr small { display: inline-block; font-size: 13px; font-weight: 500; color: var(--sub); margin-left: 2px; }
+  .item .ds { margin: 5px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--sub); white-space: pre-wrap; word-break: break-word; }
+  .item .cl { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--accent-d); word-break: break-word; }
   .item .sp { flex: 1; min-height: 10px; }
-  .item .btn { padding: 8px 6px; }
+  .item .btn { min-height: 50px; padding: 8px 6px; }
   /* 分類に1つだけのときは、横長（左に写真・右に説明）にして場所を取らない */
   .items.one { grid-template-columns: minmax(0, 1fr); }
   .items.one .item { flex-direction: row; }
@@ -99,23 +103,34 @@
   #zoom p { margin: 0; color: #fff; font-size: 16px; text-align: center; }
   #zoom button { min-height: 46px; padding: 0 28px; border: 1.5px solid #fff; border-radius: 23px; background: transparent; color: #fff; font-size: 15px; }
   .cart-h { margin: 6px 0 10px; padding-top: 16px; border-top: 1px dashed var(--line); font: 700 16px/1.7 var(--mincho); letter-spacing: .12em; }
-  .empty { margin: 0 0 16px; padding: 14px; border: 1.5px dashed var(--edge2); border-radius: 10px; color: var(--sub); font-size: 14px; text-align: center; }
+  .empty { margin: 0 0 16px; padding: 14px; border: 1.5px dashed var(--edge2); border-radius: 10px; color: var(--sub); font-size: 15px; text-align: center; }
   .pick { border: 1.5px solid var(--accent); border-radius: 10px; padding: 12px 14px 4px; margin: 0 0 12px; background: var(--field); }
   .pick .top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
   .pick .top .t { flex: 1; font-weight: 700; line-height: 1.5; }
   .pick .top .t span { display: block; font-weight: 500; font-size: 14px; color: var(--sub); }
-  .pick .del { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid var(--edge2); border-radius: 8px; background: var(--field); color: var(--warn); font-size: 14px; }
+  .pick .del { flex: none; min-height: 48px; padding: 0 14px; border: 1px solid var(--edge2); border-radius: 8px; background: var(--field); color: var(--warn); font-size: 15px; }
+  /* 追加した直後の案内（2026-12-22）。次に品を足す・取り消すまで出ている */
+  .pick .added { margin: 0 0 12px; padding: 10px 12px; border-left: 4px solid var(--accent); background: var(--soft); color: var(--accent-d); font-size: 15px; line-height: 1.6; }
+  .pick .added b { display: block; font-size: 16px; }
   .total { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--soft); font-weight: 700; }
   .total b { font-size: 21px; color: var(--accent-d); }
-  .total small { font-size: 12px; font-weight: 500; margin-left: 2px; }
+  .total small { font-size: 13px; font-weight: 500; margin-left: 2px; }
 
   .radios { display: grid; gap: 8px; }
   .radios.cols { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
   .radios label { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--field); font-weight: 500; margin: 0; }
   .radios input { flex: none; width: 22px; height: 22px; accent-color: var(--accent); margin: 0; }
   .radios label:has(input:checked) { border-color: var(--accent); background: var(--soft); font-weight: 700; }
+  /* 選ぶ欄（お支払い方法・色）の入力もれは、選択肢を赤い枠で囲む。外へ 8 ピクセル広げて、中の幅（2列の並び）は変えない */
+  .bad > .radios { margin: 0 -8px; padding: 6px; border: 2px solid var(--warn); border-radius: 12px; background: var(--warn-bg); }
 
-  .privacy { margin: 0 4px 14px; font-size: 13px; color: var(--on-bg-sub); }
+  /* 赤ではない案内の枠（確認画面の「まだ終わっていません」、請求書を選んだときの「ご住所が必要です」） */
+  .memo { margin: 0 0 16px; padding: 14px; border: 1px solid var(--memo-line); background: var(--memo-bg); color: var(--memo-ink); font-size: 16px; font-weight: 600; line-height: 1.7; }
+  .memo b { display: block; font-size: 17px; font-weight: 700; }
+  .memo .btn { margin-top: 10px; }
+  #payAddr { margin: 10px 0 0; }
+
+  .privacy { margin: 0 4px 14px; font-size: 14px; color: var(--on-bg-sub); }
   .topErr { margin: 0 0 12px; padding: 12px 14px; border-radius: 8px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn); font-weight: 600; font-size: 15px; }
   .phone { margin: 22px 0 0; text-align: center; font-size: 14px; color: var(--on-bg-sub); }
   .phone p { margin: 0 0 8px; }
@@ -125,12 +140,12 @@
   .phone a { display: inline-block; font-size: 21px; font-weight: 700; color: var(--on-bg-strong); text-decoration: none; letter-spacing: .04em; }
 
   dl.sum { margin: 0 0 8px; }
-  dl.sum dt { margin: 0; font-size: 13px; color: var(--sub); }
+  dl.sum dt { margin: 0; font-size: 15px; color: var(--sub); }
   dl.sum dd { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line2); font-size: 16px; white-space: pre-wrap; word-break: break-word; }
   .sumItem { padding: 10px 12px; margin: 0 0 8px; border-radius: 8px; background: var(--item2); border: 1px solid var(--line2); }
   .sumItem .t { font-weight: 700; }
   .sumItem .f { margin-top: 2px; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
-  .sumItem .f::before { content: "札："; color: var(--sub); font-size: 13px; }
+  .sumItem .f::before { content: "札に書くお名前"; display: block; color: var(--sub); font-size: 14px; }
   .stack { display: grid; gap: 10px; margin: 18px 0 0; }
   .doneBox { text-align: center; padding: 8px 0 4px; }
   .doneBox .mark { width: 64px; height: 64px; margin: 4px auto 12px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 34px; line-height: 64px; }
@@ -139,6 +154,11 @@
   .doneBox .no b { display: block; font-size: 24px; letter-spacing: .08em; color: var(--accent-d); }
   .doneBox p { margin: 0 0 10px; text-align: left; font-size: 15px; white-space: pre-wrap; }
 
+  /* 幅のとてもせまいスマホ（320 など）：欄の見出しと「必須」の印が1行におさまるように */
+  @media (max-width: 359px) {
+    .fld > label, .fld > .lbl { font-size: 15px; }
+    .req, .opt { font-size: 12px; padding: 0 6px; }
+  }
   /* 幅の広い画面（パソコンなど）は、見本と同じ余白。スマホは幅がせまいので、上の少し詰めた値 */
   @media (min-width: 600px) {
     #app { padding: 0 22px 70px; }
@@ -247,8 +267,8 @@
       <div class="fld" id="wAddr">
         <label for="fAddr">ご住所<span class="opt" id="addrTag">任意</span></label>
         <input type="text" id="fAddr" maxlength="200" autocomplete="street-address" placeholder="例：旭川市○○ 1条1丁目">
-        <p class="hint">請求書をご希望の方は、お届け先をご入力ください。</p>
-        <p class="err">請求書のお届け先（ご住所）をご入力ください</p>
+        <p class="hint">請求書をご希望の方は、請求書の郵送先をご入力ください。</p>
+        <p class="err">請求書の郵送先（ご住所）をご入力ください</p>
       </div>
     </section>
 
@@ -257,6 +277,7 @@
       <div class="fld" id="wPay">
         <span class="lbl">お支払い方法<span class="req">必須</span></span>
         <div class="radios" id="pays"></div>
+        <div class="memo" id="payAddr" role="status" hidden>請求書をお送りするため、ご住所の入力が必要です。<button type="button" class="btn ghost small" id="payAddrGo">ご住所を入力する</button></div>
         <p class="err">お支払い方法をお選びください</p>
       </div>
       <div class="fld">
@@ -276,7 +297,7 @@
   <section id="vConfirm" hidden>
     <div class="card">
       <h2>ご注文内容の確認</h2>
-      <p class="hint" style="margin:-6px 0 14px">まだ注文は終わっていません。内容をご確認のうえ、下のボタンを押してください。</p>
+      <p class="memo"><b>まだご注文は終わっていません</b>内容をご確認のうえ、いちばん下の「この内容で注文する」を押してください。</p>
       <div id="sum"></div>
     </div>
     <p class="topErr" id="sendErr" hidden></p>
@@ -294,7 +315,7 @@
         <h2>ご注文を承りました</h2>
         <div class="no">受付番号<b id="doneNo"></b></div>
         <p id="doneMsg"></p>
-        <p class="hint" style="text-align:left">この画面を保存（スクリーンショット）しておくと、お問い合わせのときに便利です。</p>
+        <p class="hint" style="text-align:left">お問い合わせの際は、上の受付番号をお知らせください。番号をメモするか、この画面を保存（スクリーンショット）しておくと便利です。</p>
       </div>
     </div>
     <div class="card"><h2>ご注文の控え</h2><div id="doneSum"></div></div>
@@ -556,6 +577,15 @@ window.__main = (function () {
     renderCart();
     var box = document.querySelector('[data-pick="' + c.id + '"]');
     if (box) {
+      // 追加できたことと、次にすることを、品の枠の頭に出す（次に品を足す・取り消すと消える）
+      var cs = colorsOf(byName[name]);
+      var msg = el('p', 'added');
+      msg.setAttribute('role', 'status');
+      msg.appendChild(el('b', '', '✓ 追加しました'));
+      msg.appendChild(document.createTextNode(cs.length
+        ? '続いて、' + labelOf(byName[name]) + 'を選び、札に書くお名前をご入力ください。'
+        : '続いて、札に書くお名前をご入力ください。'));
+      box.insertBefore(msg, box.firstChild);
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       var ta = box.querySelector('textarea');
       // 色・種類を選ぶ商品は、先にそれを見てもらう（文字の入力欄を選ぶと、キーボードで色が隠れるため）
@@ -613,11 +643,17 @@ window.__main = (function () {
       lb.appendChild(el('span', 'req', '必須'));
       var ta = el('textarea');
       ta.id = 'fuda' + c.id; ta.maxLength = 200; ta.value = c.fuda;
-      ta.placeholder = '例：株式会社○○ 代表取締役 ○○ ○○\n例：孫一同';
+      ta.placeholder = 'ここにご記入ください';   // 書き方の例は、欄の下にいつも出している
       ta.addEventListener('input', function () { c.fuda = ta.value; f.classList.remove('bad'); });
+      // 入力を始めても消えない説明：だれの名前を書くのか（上）・書き方の例（下）
+      var who = el('p', 'hint up');
+      who.appendChild(el('b', '', 'お花・お供えを贈る方'));
+      who.appendChild(document.createTextNode('のお名前です（故人様のお名前ではありません）。'));
       f.appendChild(lb);
+      f.appendChild(who);
       f.appendChild(ta);
-      f.appendChild(el('p', 'hint', 'お供えに付ける札に、このとおりに書きます。連名のときは、お一人ずつ改行してください。'));
+      f.appendChild(el('p', 'hint', '記入例：「旭川 花子」「孫一同」「株式会社○○ 代表取締役 ○○ ○○」'));
+      f.appendChild(el('p', 'hint', '札に、このとおりに書きます。連名のときは、お一人ずつ改行してください。'));
       f.appendChild(el('p', 'err', '札に書くお名前をご入力ください'));
       box.appendChild(f);
       wrap.appendChild(box);
@@ -663,7 +699,16 @@ window.__main = (function () {
     $('addrTag').textContent = need ? '必須' : '任意';
     $('addrTag').className = need ? 'req' : 'opt';
     if (!need) $('wAddr').classList.remove('bad');
+    payAddrSync();
   }
+  // 請求書を選んだのに、上の「ご住所」がまだ空のとき：お支払い方法のすぐ下に案内と、住所の欄へ動くボタンを出す
+  function payAddrSync() { $('payAddr').hidden = !(needAddr() && !val('fAddr')); }
+  $('fAddr').addEventListener('input', payAddrSync);
+  $('payAddrGo').addEventListener('click', function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('wAddr').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { $('fAddr').focus({ preventScroll: true }); }, calm ? 0 : 350);
+  });
   function alertTop(msg) {
     $('formErr').textContent = msg;
     $('formErr').hidden = false;
