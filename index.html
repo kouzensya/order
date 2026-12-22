@@ -339,6 +339,28 @@ var BOOT = null;
 (function () {
   'use strict';
   var API = "https://script.google.com/macros/s/AKfycbz6G6Ckg9DiyezlZwzfg12NQRATCqR7jKiAyfrPKnzUZquq3w1yvNVEusnyJhAbpWb9uQ/exec";
+  // 商品の写真（商品名 → このページといっしょに置いた画像）。商品と設定を待つあいだに読んでおく
+  var PHOTOS = {"枕花（5,500円）":"p/7d9da1e6db97.jpg","枕花（11,000円）":"p/a94d0288025f.jpg","枕花（14,300円）":"p/7f77b38dc0c4.jpg","菊スタンド生花（一段）":"p/0410e006c406.jpg","菊スタンド生花（二段）":"p/4a8d61b15d6b.jpg","洋花スタンド生花（一段）":"p/702a0c402e57.jpg","洋花スタンド生花（二段）":"p/7b3d2e7b031c.jpg","胡蝶蘭スタンド生花":"p/d9f36f76d8ef.jpg","アレンジメント（11,000円）":"p/77f78afe236d.jpg","アレンジメント（14,300円）":"p/00c04c10e0ce.jpg","アレンジメント台付":"p/46b1ab067c25.jpg","アレンジメント脚付":"p/6194405fc22e.jpg","フルーツ生花":"p/1e8a46ce2c5d.jpg","灯籠 糸車":"p/7360410f003c.jpg","灯籠 夢灯り":"p/24b45496d5d5.jpg","灯籠 夢想花":"p/8062214aa375.jpg","灯籠 京竹":"p/d14a81822996.jpg","プリザーブドフラワー（小）":"p/04e4cb8a4075.jpg","プリザーブドフラワー（大）":"p/c6a3775d21c0.jpg","缶詰セット":"p/4a86d66bb061.jpg","果物セット":"p/d1e3cb8f0f7d.jpg","線香セット":"p/9a5bcf175ad7.jpg","お参りセット 本ローソク線香":"p/4cfcc48e4f38.jpg","お参りセット 電池式":"p/d77b0a000c44.jpg","お参り用座布団":"p/317b5b479591.jpg"}, PHOTO_VER = "7";
+  var ahead = Object.keys(PHOTOS).map(function (n, i) {
+    var im = new Image();
+    if (i >= 6) im.fetchPriority = 'low';
+    im.src = PHOTOS[n];
+    return im;
+  });
+  function photos(ok) {
+    var stale = BOOT.photoVer && PHOTO_VER && String(BOOT.photoVer) !== PHOTO_VER; // ドライブの写真が入れ替わっている
+    var has = Object.prototype.hasOwnProperty, lack = false;
+    var mine = BOOT.items.map(function (it) {
+      var n = it.name.normalize ? it.name.normalize('NFC') : it.name;
+      if (has.call(PHOTOS, n)) return new URL(PHOTOS[n], location.href).href;
+      if (!it.img) lack = true;
+      return '';
+    });
+    if (!stale) ok(mine);
+    if (stale || lack) get('photos', 60000).then(function (v) {
+      ok(mine.map(function (m, i) { return stale ? (v && v[i]) || m : m || (v && v[i]) || ''; }));
+    }, function () { if (stale) ok(mine); });
+  }
   // 問い合わせ。ログインなしで送る（スマホの Google アカウントに左右されないように）。返事が遅すぎるときは失敗にする
   function ask(url, opt, ms) {
     opt = opt || {};
@@ -362,7 +384,7 @@ var BOOT = null;
     var api = {
       withSuccessHandler: function (f) { ok = f; return api; },
       withFailureHandler: function (f) { ng = f; return api; },
-      getPhotos: function () { get('photos', 60000).then(function (v) { ok(v); }, function (e) { ng(e); }); },
+      getPhotos: function () { photos(ok); },
       // 注文は、返事が来なくても届いていることがある。もう一度送っても、同じ印（token）なら二重には入らない
       submitOrder: function (p) { post(p, 60000).then(function (v) { ok(v); }, function (e) { ng(e); }); }
     };
@@ -455,7 +477,7 @@ window.__main = (function () {
   // 商品（分類ごとに、2列で並べる）
   var wantPhoto = !!B.photos || B.items.some(function (it) { return !!it.img; });
   var tiles = [];           // 商品ごとの写真の枠
-  var okSrc = function (u) { return /^data:image\/(jpeg|png|gif|webp);base64,/.test(u) || /^https:\/\//.test(u); };
+  var okSrc = function (u) { return /^data:image\/(jpeg|png|gif|webp);base64,/.test(u) || /^https:\/\//.test(u) || u.indexOf(location.origin + '/') === 0; };
   function setPhoto(i, src) {
     var t = tiles[i];
     if (!t) return;
