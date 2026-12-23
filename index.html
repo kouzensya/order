@@ -6,169 +6,183 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>供花・お供えのご注文｜株式会社 弘善社</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2f2d29">
+<meta name="theme-color" content="#f5f5ef">
 <style>
   :root {
-    /* 色と形は、ユーザーの見本「プレミアム・ホテルギフト」に合わせた（2026-12-19）。色を変えるときは、ここの値だけを変える */
+    /* 色と形は、ユーザーの試作「供花注文_カタログ先行型」に合わせた（2026-12-23。明るい生成りと深い緑）。色を変えるときは、ここの値だけを変える */
     /* 地（枠の外）と、その上の文字 */
-    --paper: #242321; --head: #2f2d29; --head-line: #66563b; --on-bg: #ded6c8; --on-bg-strong: #f8f1e3; --on-bg-sub: #b9ae9b; --on-bg-gold: #c3b18d; --rule: #9d8455; --star: #b89a63;
-    --note-bg: #3a352c; --note-line: #67563a; --note-ink: #e9d9b9;
+    --paper: #f5f5ef; --head-line: #dce3d9; --on-bg: #24352d; --on-bg-strong: #244e3f; --on-bg-sub: #54665b; --on-bg-gold: #244e3f;
+    --note-bg: #f3f1e5; --note-line: #e0dac0; --note-ink: #5d5027;
     /* 枠の中 */
-    --card: #fcfbf8; --card-line: #c9b995; --field: #fffdf9; --ink: #252320; --label: #514b40; --sub: #5d564a; --line: #d8d0c4; --line2: #e7e0d6;
-    --accent: #80683d; --accent-d: #5a4729; --btn-line: #a58b5b; --soft: #eee7d9; --soft-line: #cdbd9d; --focus: #b6a078;
-    --warn: #b3261e; --warn-bg: #fdf1ef; --warn-line: #e7b6b1;
-    /* 「まだ終わっていません」「ご住所が必要です」などの、赤ではない案内（金茶。2026-12-22） */
-    --memo-bg: #fff3d9; --memo-line: #c5a367; --memo-ink: #634615;
-    --edge: #b9ab91; --edge2: #c9bba5; --tag: #e7dfd1; --off: #a8a091; --mute: #9c958a;
-    --item: #fcfbf8; --item2: #f4efe6; --ph: #e6dfd3; --ph2: #f4efe6;
+    --card: #fff; --field: #fff; --ink: #24352d; --label: #24352d; --sub: #54665b; --line: #dce3d9; --edge: #aebdaf;
+    --accent: #244e3f; --accent-d: #183a2e; --btn-line: #244e3f; --soft: #eaf1ea; --focus: #a8bf98; --past: #99ae9c;
+    --warn: #a13d32; --warn-bg: #fdf3f1; --warn-line: #e3b9b2; --off: #8b9a91; --ph: #f2f2eb; --ph2: #fafaf6;
+    /* 「まだ終わっていません」「ご住所が必要です」などの、赤ではない案内 */
+    --memo-bg: #fff6df; --memo-line: #cfb374; --memo-ink: #5f4715;
     --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding: 76px 0 110px; }
   body {
     margin: 0; background: var(--paper); color: var(--on-bg);
-    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
   }
   [hidden] { display: none !important; }
-  #app { max-width: 740px; margin: 0 auto; padding: 0 16px 60px; }
-  header { text-align: center; margin: 0 -16px 22px; padding: 32px 16px 28px; background: var(--head); border-bottom: 1px solid var(--head-line); }
-  header .co { margin: 0 0 14px; font-size: 13px; letter-spacing: .3em; color: var(--on-bg-gold); }
-  header h1 { margin: 6px 0 0; font: 600 25px/1.4 var(--mincho); font-size: clamp(20px, 6.2vw, 29px); letter-spacing: .18em; color: var(--on-bg-strong); }
-  header h1::before { content: "✦  "; font-size: 14px; color: var(--star); }
-  header h1::after { content: ""; display: block; width: 100px; height: 1px; background: var(--rule); margin: 16px auto 0; }
-  .lead { margin: 0 4px 14px; font-size: 15px; line-height: 2; }
-  .notice { margin: 0 0 14px; padding: 16px; background: var(--note-bg); border: 1px solid var(--note-line); color: var(--note-ink); font-size: 16px; white-space: pre-wrap; }
-  .card { background: var(--card); color: var(--ink); border: 1px solid var(--card-line); padding: 24px 18px 12px; margin: 0 0 20px; box-shadow: 0 8px 22px rgba(0, 0, 0, .13); }
-  .card h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); font: 600 19px/1.4 var(--mincho); letter-spacing: .08em; }
-  .card h2 .n { flex: none; width: 30px; height: 30px; background: var(--accent); color: #fff; font: 700 14px/30px sans-serif; text-align: center; }
-  .fld { margin: 0 0 22px; }
-  .fld > label, .fld > .lbl { display: block; font-weight: 600; font-size: 16px; color: var(--label); margin-bottom: 5px; }
-  .req, .opt { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 3px; font-size: 13px; font-weight: 700; line-height: 22px; vertical-align: 1px; }
+  h1, h2, h3, p { margin: 0; }
+  #app { max-width: 880px; margin: 0 auto; padding: 0 16px calc(130px + env(safe-area-inset-bottom)); }
+  button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus, select:focus, textarea:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+  /* いちばん上：会社名・題名と「ご注文 ○点」 */
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 72px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  header .co { font: 700 20px/1.4 var(--mincho); letter-spacing: .08em; }
+  header .ttl { font-size: 13px; line-height: 1.4; color: var(--on-bg-sub); letter-spacing: .04em; }
+  #cartBtn { flex: none; min-height: 44px; padding: 6px 14px; border: 1px solid var(--edge); border-radius: 99px; background: var(--card); color: var(--accent); font-size: 14px; font-weight: 700; }
+  /* 4 つの段階 */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 14px 0 20px; padding: 0; list-style: none; font-size: 13px; line-height: 1.35; text-align: center; color: var(--on-bg-sub); }
+  .steps li { padding: 4px 0 8px; border-bottom: 3px solid var(--line); white-space: nowrap; }
+  .steps b { display: block; font-size: 12px; letter-spacing: .08em; }
+  .steps .past { border-color: var(--past); }
+  .steps .on { color: var(--accent); font-weight: 800; border-color: var(--accent); }
+  .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--on-bg-sub); }
+  h1 { font: 600 27px/1.4 var(--mincho); font-size: clamp(25px, 6.6vw, 36px); letter-spacing: .025em; }
+  .lead { margin: 5px 0 16px; font-size: 15px; color: var(--on-bg-sub); }
+  .notice { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--note-line); border-radius: 8px; background: var(--note-bg); color: var(--note-ink); font-size: 15px; white-space: pre-wrap; }
+
+  /* 1. 商品の一覧 */
+  .tools { position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 6px 16px 4px; background: var(--paper); }
+  .tabs { display: flex; gap: 7px; overflow-x: auto; margin: 0 -16px; padding: 3px 16px 7px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .tabs button { flex: none; min-height: 46px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .tabs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .meta { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 12px; font-size: 14px; color: var(--on-bg-sub); }
+  .meta select { width: auto; min-height: 44px; margin-left: 4px; padding: 6px 30px 6px 10px; font-size: 16px; background-position: calc(100% - 16px) 19px, calc(100% - 10px) 19px; border-color: var(--line); }
+  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .item { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: var(--card); box-shadow: 0 2px 8px rgba(32, 53, 36, .04); }
+  .item .ph { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 0; background: var(--ph); overflow: hidden; }
+  .item .ph img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .item .ph.load { background: linear-gradient(100deg, var(--ph) 30%, var(--ph2) 50%, var(--ph) 70%); background-size: 300% 100%; animation: shim 1.4s linear infinite; }
+  .item .ph.none { cursor: default; color: var(--sub); font-size: 13px; }
+  .item .ph .zm { position: absolute; right: 7px; bottom: 7px; padding: 1px 10px; border-radius: 99px; background: rgba(255, 255, 255, .9); color: var(--accent); font-size: 13px; line-height: 24px; }
+  @keyframes shim { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @media (prefers-reduced-motion: reduce) { .item .ph.load { animation: none; } }
+  .item .b { display: flex; flex-direction: column; flex: 1; padding: 11px; }
+  .item .ct { font-size: 13px; line-height: 1.4; color: var(--sub); }
+  .item .nm { margin-top: 2px; font-size: 15px; font-weight: 700; line-height: 1.45; word-break: break-word; }
+  .item .pr { margin: 4px 0 2px; font-size: 21px; font-weight: 800; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .item .pr small, .dock small { margin-left: 3px; font-size: 13px; font-weight: 500; color: var(--sub); }
+  .item .ds, .item .cl { font-size: 13.5px; line-height: 1.5; color: var(--sub); white-space: pre-wrap; word-break: break-word; }
+  .item .sp { flex: 1; min-height: 10px; }
+  .item .add { width: 100%; min-height: 50px; border: 0; border-radius: 8px; background: var(--soft); color: var(--accent); font-size: 16px; font-weight: 700; }
+  .item .add:active { background: #d5e4d5; }
+
+  /* 枠・入力欄 */
+  .panel { margin: 15px 0; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); color: var(--ink); }
+  .panel h2 { margin: 0 0 15px; padding-bottom: 9px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.5; color: var(--accent); }
+  .fld { margin: 0 0 20px; }
+  .fld:last-child { margin-bottom: 4px; }
+  .fld > label, .fld > .lbl { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 700; color: var(--label); }
+  .req, .opt { display: inline-block; margin-left: 7px; padding: 0 7px; border-radius: 4px; font-size: 13px; font-weight: 700; line-height: 22px; vertical-align: 1px; }
   .req { background: var(--warn); color: #fff; }
-  .opt { background: var(--tag); color: var(--sub); }
-  .hint { margin: 4px 0 0; font-size: 15px; color: var(--sub); line-height: 1.6; }
+  .opt { background: var(--soft); color: var(--sub); }
+  .hint { margin: 5px 0 0; font-size: 15px; line-height: 1.6; color: var(--sub); }
   .hint.up { margin: 0 0 6px; }       /* 入力欄の上に置く説明 */
   .hint b { color: var(--label); }
   input[type=text], input[type=tel], input[type=date], select, textarea {
-    width: 100%; min-height: 48px; padding: 14px; border: 1px solid var(--edge); border-radius: 0;
+    width: 100%; min-height: 50px; padding: 12px; border: 1px solid var(--edge); border-radius: 7px;
     background: var(--field); color: var(--ink); font: inherit; font-size: 16px; appearance: none; -webkit-appearance: none;
   }
-  select { background-image: linear-gradient(45deg, transparent 50%, var(--sub) 50%), linear-gradient(135deg, var(--sub) 50%, transparent 50%); background-position: calc(100% - 20px) 26px, calc(100% - 14px) 26px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
-  textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
-  input:focus, select:focus, textarea:focus, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--accent); }
-  .bad input, .bad select, .bad textarea { border-color: var(--warn); background: var(--warn-bg); }
+  select { background-image: linear-gradient(45deg, transparent 50%, var(--sub) 50%), linear-gradient(135deg, var(--sub) 50%, transparent 50%); background-position: calc(100% - 20px) 22px, calc(100% - 14px) 22px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+  textarea { min-height: 96px; resize: vertical; line-height: 1.6; }
+  .bad input, .bad select, .bad textarea { border-color: var(--warn); background-color: var(--warn-bg); }
   .err { display: none; margin: 5px 0 0; color: var(--warn); font-size: 16px; font-weight: 700; }
   .bad .err { display: block; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-  button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .btn { display: block; width: 100%; min-height: 57px; padding: 12px 16px; border: 1px solid var(--btn-line); border-radius: 0; background: var(--accent); color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .12em; }
-  .btn:active { background: var(--accent-d); }
-  .btn[disabled] { background: var(--off); border-color: var(--off); cursor: default; }
-  .btn.ghost { background: var(--field); color: var(--accent); border: 1.5px solid var(--accent); }
-  .btn.small { min-height: 44px; font-size: 15px; letter-spacing: .04em; }
-
-  /* 分類が多いとき：上に分類のボタンを並べ、押すとその分類まで動く */
-  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-  .jump button { min-height: 48px; padding: 8px 14px; border: 1px solid var(--soft-line); border-radius: 24px; background: var(--soft); color: var(--accent-d); font: inherit; font-size: 15px; font-weight: 500; line-height: 1.3; }
-  .jump button small { margin-left: 4px; font-size: 13px; color: var(--sub); }
-  .cat, #secItems { scroll-margin-top: 12px; }
-  .cat { display: flex; align-items: center; gap: 8px; margin: 20px 0 10px; font: 600 16px/1.4 var(--mincho); letter-spacing: .08em; }
-  .cat::before { content: ""; flex: none; width: 4px; height: 17px; border-radius: 2px; background: var(--accent); }
-  #items > .cat:first-child { margin-top: 0; }
-  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 6px; }
-  .item { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--item); }
-  .item .ph { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 0; background: var(--ph); overflow: hidden; }
-  .item .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .item .ph.load { background: linear-gradient(100deg, var(--ph) 30%, var(--ph2) 50%, var(--ph) 70%); background-size: 300% 100%; animation: shim 1.4s linear infinite; }
-  .item .ph.none { cursor: default; color: var(--mute); font-size: 12px; letter-spacing: .08em; }
-  .item .ph .zm { position: absolute; right: 6px; bottom: 6px; padding: 1px 10px; border-radius: 12px; background: rgba(0, 0, 0, .7); color: #fff; font-size: 13px; line-height: 22px; }
-  @keyframes shim { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-  @media (prefers-reduced-motion: reduce) { .item .ph.load { animation: none; } }
-  .item .b { display: flex; flex-direction: column; flex: 1; padding: 10px 10px 12px; }
-  .item .nm { margin: 0; font: 600 15px/1.45 var(--mincho); word-break: break-word; }
-  .item .pr { margin: 2px 0 0; font-size: 16px; font-weight: 700; color: var(--accent); }
-  .item .pr small { display: inline-block; font-size: 13px; font-weight: 500; color: var(--sub); margin-left: 2px; }
-  .item .ds { margin: 5px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--sub); white-space: pre-wrap; word-break: break-word; }
-  .item .cl { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--accent-d); word-break: break-word; }
-  .item .sp { flex: 1; min-height: 10px; }
-  .item .btn { min-height: 50px; padding: 8px 6px; }
-  /* 分類に1つだけのときは、横長（左に写真・右に説明）にして場所を取らない */
-  .items.one { grid-template-columns: minmax(0, 1fr); }
-  .items.one .item { flex-direction: row; }
-  .items.one .item .ph { flex: none; width: 42%; align-self: flex-start; }
-  .items.one .item .b { padding: 12px 12px 12px 14px; }
-  #zoom { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(20, 20, 18, .9); }
-  #zoom img { max-width: 100%; max-height: 76vh; border-radius: 6px; background: #fff; }
-  #zoom p { margin: 0; color: #fff; font-size: 16px; text-align: center; }
-  #zoom button { min-height: 46px; padding: 0 28px; border: 1.5px solid #fff; border-radius: 23px; background: transparent; color: #fff; font-size: 15px; }
-  .cart-h { margin: 6px 0 10px; padding-top: 16px; border-top: 1px dashed var(--line); font: 700 16px/1.7 var(--mincho); letter-spacing: .12em; }
-  .empty { margin: 0 0 16px; padding: 14px; border: 1.5px dashed var(--edge2); border-radius: 10px; color: var(--sub); font-size: 15px; text-align: center; }
-  .pick { border: 1.5px solid var(--accent); border-radius: 10px; padding: 12px 14px 4px; margin: 0 0 12px; background: var(--field); }
-  .pick .top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-  .pick .top .t { flex: 1; font-weight: 700; line-height: 1.5; }
-  .pick .top .t span { display: block; font-weight: 500; font-size: 14px; color: var(--sub); }
-  .pick .del { flex: none; min-height: 48px; padding: 0 14px; border: 1px solid var(--edge2); border-radius: 8px; background: var(--field); color: var(--warn); font-size: 15px; }
-  /* 追加した直後の案内（2026-12-22）。次に品を足す・取り消すまで出ている */
-  .pick .added { margin: 0 0 12px; padding: 10px 12px; border-left: 4px solid var(--accent); background: var(--soft); color: var(--accent-d); font-size: 15px; line-height: 1.6; }
-  .pick .added b { display: block; font-size: 16px; }
-  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--soft); font-weight: 700; }
-  .total b { font-size: 21px; color: var(--accent-d); }
-  .total small { font-size: 13px; font-weight: 500; margin-left: 2px; }
-
   .radios { display: grid; gap: 8px; }
-  .radios.cols { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
-  .radios label { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--field); font-weight: 500; margin: 0; }
-  .radios input { flex: none; width: 22px; height: 22px; accent-color: var(--accent); margin: 0; }
+  .radios.cols { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .radios label { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--field); }
+  .radios input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
   .radios label:has(input:checked) { border-color: var(--accent); background: var(--soft); font-weight: 700; }
-  /* 選ぶ欄（お支払い方法・色）の入力もれは、選択肢を赤い枠で囲む。外へ 8 ピクセル広げて、中の幅（2列の並び）は変えない */
   .bad > .radios { margin: 0 -8px; padding: 6px; border: 2px solid var(--warn); border-radius: 12px; background: var(--warn-bg); }
 
-  /* 赤ではない案内の枠（確認画面の「まだ終わっていません」、請求書を選んだときの「ご住所が必要です」） */
-  .memo { margin: 0 0 16px; padding: 14px; border: 1px solid var(--memo-line); background: var(--memo-bg); color: var(--memo-ink); font-size: 16px; font-weight: 600; line-height: 1.7; }
-  .memo b { display: block; font-size: 17px; font-weight: 700; }
-  .memo .btn { margin-top: 10px; }
-  #payAddr { margin: 10px 0 0; }
+  .btn { display: block; width: 100%; min-height: 52px; padding: 10px 16px; border: 1px solid var(--btn-line); border-radius: 8px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; }
+  .btn:active { background: var(--accent-d); }
+  .btn[disabled] { background: var(--off); border-color: var(--off); cursor: default; }
+  .btn.ghost { background: var(--card); color: var(--accent); border-color: var(--edge); }
+  .btn.ghost[disabled] { color: var(--off); }
 
+  /* 2. 札・種類 と、確認・控えの品 */
+  .line { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .pick .line { margin-bottom: 16px; }
+  .mini { width: 76px; height: 76px; border-radius: 7px; background: var(--ph); overflow: hidden; }
+  .mini img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 5px; background: var(--soft); color: var(--accent); font-size: 13px; font-weight: 700; }
+  .line h3 { font-size: 16px; line-height: 1.45; word-break: break-word; }
+  .line .y { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .del { min-height: 48px; padding: 0 8px; border: 0; background: none; color: var(--warn); font-size: 15px; }
+  .empty { padding: 26px 16px; text-align: center; color: var(--sub); }
+  .sumItem { padding: 0 0 13px; margin: 0 0 13px; border-bottom: 1px solid var(--line); }
+  .sumItem .line { grid-template-columns: 76px minmax(0, 1fr); align-items: start; }
+  .sumItem .f { margin-top: 4px; font-size: 16px; white-space: pre-wrap; word-break: break-word; }
+  .sumItem .f::before { content: "札に書くお名前"; display: block; color: var(--sub); font-size: 14px; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+  .total b { font-size: 22px; color: var(--accent); }
+  dl.sum { margin: 0; }
+  dl.sum div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  dl.sum div:last-child { border-bottom: 0; }
+  dl.sum dt { flex: 0 1 38%; font-size: 15px; color: var(--sub); }
+  dl.sum dd { flex: 1; margin: 0; font-weight: 600; text-align: right; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  /* 赤ではない案内の枠（確認画面の「まだ終わっていません」、請求書を選んだときの「ご住所が必要です」） */
+  .memo { margin: 14px 0; padding: 14px; border: 1px solid var(--memo-line); border-radius: 8px; background: var(--memo-bg); color: var(--memo-ink); font-size: 16px; font-weight: 600; }
+  .memo b { display: block; font-size: 17px; }
+  .memo .btn { margin-top: 10px; }
   .privacy { margin: 0 4px 14px; font-size: 14px; color: var(--on-bg-sub); }
-  .topErr { margin: 0 0 12px; padding: 12px 14px; border-radius: 8px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn); font-weight: 600; font-size: 15px; }
-  .phone { margin: 22px 0 0; text-align: center; font-size: 14px; color: var(--on-bg-sub); }
+  .topErr { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--warn-line); border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-weight: 700; }
+
+  /* 画面の下にいつも出ている帯（点数・合計・次へ） */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255, 255, 255, .97); box-shadow: 0 -5px 20px rgba(38, 54, 41, .06); color: var(--ink); }
+  .dock .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 850px; margin: 0 auto; }
+  .dock .n { font-size: 14px; line-height: 1.4; color: var(--sub); }
+  .dock .y { font-size: 22px; font-weight: 800; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dock .btn { flex: 0 1 56%; padding: 8px 10px; }
+  #toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 9; width: max-content; max-width: 92vw; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 15px; text-align: center; transform: translateX(-50%); box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
+
+  /* 写真を大きく見る */
+  #zoom { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(23, 35, 30, .67); }
+  #zoom .box { width: 100%; max-width: 470px; max-height: 100%; overflow: auto; padding: 16px; border-radius: 13px; background: var(--card); color: var(--ink); }
+  #zoom img { display: block; width: 100%; max-height: 56vh; object-fit: contain; }
+  #zoom h3 { margin-top: 10px; font-size: 18px; line-height: 1.5; }
+  #zoom .y { font-size: 20px; font-weight: 800; }
+  #zoom .btn { margin-top: 10px; }
+
+  .phone { margin: 30px 0 0; text-align: center; font-size: 14px; color: var(--on-bg-sub); }
   .phone p { margin: 0 0 8px; }
-  /* 電話番号の横に会社のロゴ（2026-12-19。元の画像は 写真/ロゴ/弘善社ロゴ白黒.png。地が透明なので、黒い地の上にそのまま置ける） */
+  /* 電話番号の横に会社のロゴ（2026-12-19。元の画像は 写真/ロゴ/弘善社ロゴ白黒.png。地は透明） */
   .phone-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
   .phone .logo { display: block; flex: none; width: 71px; height: 56px; }
   .phone a { display: inline-block; font-size: 21px; font-weight: 700; color: var(--on-bg-strong); text-decoration: none; letter-spacing: .04em; }
-
-  dl.sum { margin: 0 0 8px; }
-  dl.sum dt { margin: 0; font-size: 15px; color: var(--sub); }
-  dl.sum dd { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line2); font-size: 16px; white-space: pre-wrap; word-break: break-word; }
-  .sumItem { padding: 10px 12px; margin: 0 0 8px; border-radius: 8px; background: var(--item2); border: 1px solid var(--line2); }
-  .sumItem .t { font-weight: 700; }
-  .sumItem .f { margin-top: 2px; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
-  .sumItem .f::before { content: "札に書くお名前"; display: block; color: var(--sub); font-size: 14px; }
-  .stack { display: grid; gap: 10px; margin: 18px 0 0; }
-  .doneBox { text-align: center; padding: 8px 0 4px; }
-  .doneBox .mark { width: 64px; height: 64px; margin: 4px auto 12px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 34px; line-height: 64px; }
-  .card .doneBox h2 { display: block; margin: 0 0 8px; padding-bottom: 0; border-bottom: 0; font: 600 21px/1.5 var(--mincho); }
-  .doneBox .no { margin: 14px 0; padding: 12px; border-radius: 10px; background: var(--soft); font-size: 14px; }
-  .doneBox .no b { display: block; font-size: 24px; letter-spacing: .08em; color: var(--accent-d); }
+  .doneBox { text-align: center; }
+  .doneBox .mark { width: 64px; height: 64px; margin: 4px auto 12px; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 34px; line-height: 64px; }
+  .panel .doneBox h2 { margin: 0 0 8px; padding: 0; border: 0; font: 600 22px/1.5 var(--mincho); }
+  .doneBox .no { margin: 14px 0; padding: 12px; border-radius: 10px; background: var(--soft); font-size: 15px; }
+  .doneBox .no b { display: block; font-size: 24px; letter-spacing: .08em; color: var(--accent); }
   .doneBox p { margin: 0 0 10px; text-align: left; font-size: 15px; white-space: pre-wrap; }
 
-  /* 幅のとてもせまいスマホ（320 など）：欄の見出しと「必須」の印が1行におさまるように */
+  /* 幅のとてもせまいスマホ（320 など） */
   @media (max-width: 359px) {
     .fld > label, .fld > .lbl { font-size: 15px; }
     .req, .opt { font-size: 12px; padding: 0 6px; }
+    .steps { font-size: 12px; }
+    .item .b { padding: 9px; }
+    .dock .btn { font-size: 15px; }
+    header .co { font-size: 18px; }
   }
-  /* 幅の広い画面（パソコンなど）は、見本と同じ余白。スマホは幅がせまいので、上の少し詰めた値 */
-  @media (min-width: 600px) {
-    #app { padding: 0 22px 70px; }
-    header { margin: 0 -22px 25px; padding: 38px 28px 32px; }
-    header .co { margin-bottom: 20px; }
-    header h1::after { margin-top: 20px; }
-    .lead { margin: 0 8px 26px; }
-    .card { padding: 28px 24px 15px; margin-bottom: 22px; }
-    .card h2 { margin-bottom: 24px; padding-bottom: 17px; font-size: 21px; letter-spacing: .1em; }
-    .fld { margin-bottom: 24px; }
+  @media (min-width: 700px) {
+    #app { padding-left: 24px; padding-right: 24px; }
+    .items { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .panel { padding: 24px; }
+    .steps { font-size: 14px; }
+    .dock .btn { flex-basis: 280px; }
   }
   /* ここから下は dev/build-form.js が足したもの（Google の外に置いたページだけ） */
   #bootBox { max-width: 520px; margin: 0 auto; padding: 22vh 24px 40px; text-align: center; color: var(--on-bg); }
@@ -194,27 +208,54 @@
 </div>
 <div id="app" hidden>
   <header>
-    <p class="co" id="co"></p>
-    <h1 id="ttl"></h1>
+    <div>
+      <p class="co" id="co"></p>
+      <p class="ttl" id="ttl"></p>
+    </div>
+    <button type="button" id="cartBtn" hidden>ご注文 <span id="cartN">0</span> 点</button>
   </header>
 
   <!-- 受付を止めているとき -->
-  <section id="vClosed" class="card" hidden>
-    <p style="margin:0 0 10px">ただいま、こちらからのご注文は受け付けておりません。</p>
+  <section id="vClosed" class="panel" hidden>
+    <p>ただいま、こちらからのご注文は受け付けておりません。</p>
   </section>
 
-  <!-- 入力 -->
-  <form id="vForm" novalidate autocomplete="on" hidden>
+  <ol class="steps" id="steps" aria-label="ご注文の流れ" hidden>
+    <li><b>01</b>商品選び</li><li><b>02</b>札・種類</li><li><b>03</b>お届け先</li><li><b>04</b>確認</li>
+  </ol>
+
+  <!-- 1. 商品選び -->
+  <section id="vItems" hidden>
+    <p class="eyebrow">FLOWERS &amp; OFFERINGS</p>
+    <h1>想いを、お花に。</h1>
     <p class="lead" id="lead"></p>
     <p class="notice" id="note" hidden></p>
+    <div id="listTop"></div>
+    <div class="tools" id="tools" hidden><div class="tabs" id="tabs" role="group" aria-label="商品の分類"></div></div>
+    <div class="meta">
+      <span id="count" role="status"></span>
+      <label>並び順<select id="sort"><option value="">標準</option><option value="asc">安い順</option><option value="desc">高い順</option></select></label>
+    </div>
+    <div class="items" id="items"></div>
+  </section>
 
-    <section class="card">
-      <h2><span class="n">1</span>ご葬儀・お届け先について</h2>
-      <div class="fld" id="wFamily">
-        <label for="fFamily">故人様のお名前（ご葬家名）<span class="req" id="familyTag">必須</span></label>
-        <input type="text" id="fFamily" maxlength="60" placeholder="例：弘善 太郎 様（弘善家）" autocomplete="off">
-        <p class="err">故人様のお名前（ご葬家名）をご入力ください</p>
-      </div>
+  <!-- 2. 札・種類 -->
+  <section id="vCart" hidden>
+    <p class="eyebrow">STEP 02</p>
+    <h1>札・種類を指定する</h1>
+    <p class="lead">品ごとに、お供えに付ける札のお名前をご入力ください。</p>
+    <p class="panel empty" id="cartEmpty">まだ商品を選んでいません。</p>
+    <div id="cart"></div>
+    <button type="button" class="btn ghost" data-back="0">＋ ほかの品も選ぶ（商品選びに戻る）</button>
+  </section>
+
+  <!-- 3. お届け先・ご注文者 -->
+  <form id="vForm" novalidate autocomplete="on" hidden>
+    <p class="eyebrow">STEP 03</p>
+    <h1>お届け先・ご注文者</h1>
+
+    <section class="panel">
+      <h2>お届け先について</h2>
       <div class="fld" id="wHall">
         <label for="fHallSel">お届け先（式場）<span class="opt">わかれば</span></label>
         <select id="fHallSel"></select>
@@ -223,28 +264,19 @@
         <p class="hint" id="delivHint" hidden>お届け先のご住所と、お受け取りになる方のお名前をご記入ください。</p>
         <p class="err">お届け先のご住所をご入力ください</p>
       </div>
+      <div class="fld" id="wFamily">
+        <label for="fFamily">故人様のお名前（ご葬家名）<span class="req" id="familyTag">必須</span></label>
+        <input type="text" id="fFamily" maxlength="60" placeholder="例：弘善 太郎 様（弘善家）" autocomplete="off">
+        <p class="err">故人様のお名前（ご葬家名）をご入力ください</p>
+      </div>
       <div class="fld">
         <label for="fDate"><span id="dateLabel">配達日（通夜日など）</span><span class="opt">わかれば</span></label>
         <input type="date" id="fDate">
       </div>
     </section>
 
-    <section class="card">
-      <h2 id="secItems"><span class="n">2</span>お花・お供えを選ぶ</h2>
-      <div class="jump" id="jump" hidden></div>
-      <div id="items"></div>
-      <p class="cart-h">ご注文の品</p>
-      <div id="wCart">
-        <p class="empty" id="cartEmpty">上の「＋ 追加する」を押すと、ここに入ります。</p>
-        <div id="cart"></div>
-        <p class="err" id="cartErr" style="margin:-6px 0 14px">ご注文の品をお選びください</p>
-      </div>
-      <div class="total" id="total" hidden><span id="totalN"></span><span><b id="totalY"></b><small>円（税込）</small></span></div>
-      <button type="button" class="btn ghost small" id="more" hidden>＋ ほかの品も追加する</button>
-    </section>
-
-    <section class="card">
-      <h2><span class="n">3</span>ご注文者</h2>
+    <section class="panel">
+      <h2>ご注文者</h2>
       <div class="fld" id="wName">
         <label for="fName">お名前<span class="req">必須</span></label>
         <input type="text" id="fName" maxlength="60" autocomplete="name" placeholder="例：旭川 花子">
@@ -272,12 +304,12 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2><span class="n">4</span>お支払い・ご要望</h2>
+    <section class="panel">
+      <h2>お支払い・ご要望</h2>
       <div class="fld" id="wPay">
         <span class="lbl">お支払い方法<span class="req">必須</span></span>
         <div class="radios" id="pays"></div>
-        <div class="memo" id="payAddr" role="status" hidden>請求書をお送りするため、ご住所の入力が必要です。<button type="button" class="btn ghost small" id="payAddrGo">ご住所を入力する</button></div>
+        <div class="memo" id="payAddr" role="status" hidden>請求書をお送りするため、ご住所の入力が必要です。<button type="button" class="btn ghost" id="payAddrGo">ご住所を入力する</button></div>
         <p class="err">お支払い方法をお選びください</p>
       </div>
       <div class="fld">
@@ -287,42 +319,48 @@
     </section>
 
     <div class="hp" aria-hidden="true"><label>この欄には何も入れないでください<input type="text" id="fHp" tabindex="-1" autocomplete="off"></label></div>
-
     <p class="privacy" id="privacy"></p>
-    <p class="topErr" id="formErr" hidden>入力もれがあります。赤い所をご確認ください。</p>
-    <button type="submit" class="btn">入力内容を確認する</button>
+    <button type="button" class="btn ghost" data-back="1">札・種類に戻る</button>
   </form>
 
-  <!-- 確認 -->
+  <!-- 4. 確認 -->
   <section id="vConfirm" hidden>
-    <div class="card">
-      <h2>ご注文内容の確認</h2>
-      <p class="memo"><b>まだご注文は終わっていません</b>内容をご確認のうえ、いちばん下の「この内容で注文する」を押してください。</p>
-      <div id="sum"></div>
-    </div>
-    <p class="topErr" id="sendErr" hidden></p>
-    <div class="stack">
-      <button type="button" class="btn" id="bSend">この内容で注文する</button>
-      <button type="button" class="btn ghost" id="bBack">戻って直す</button>
-    </div>
+    <p class="eyebrow">STEP 04</p>
+    <h1>ご注文内容の確認</h1>
+    <p class="memo"><b>まだご注文は終わっていません</b>内容をご確認のうえ、画面の下の「この内容で注文する」を押してください。</p>
+    <div id="sum"></div>
+    <p class="topErr" id="sendErr" role="alert" hidden></p>
+    <button type="button" class="btn ghost" id="bBack" data-back="2">入力内容を直す</button>
   </section>
 
   <!-- 完了 -->
   <section id="vDone" hidden>
-    <div class="card">
+    <div class="panel">
       <div class="doneBox">
         <div class="mark">✓</div>
         <h2>ご注文を承りました</h2>
         <div class="no">受付番号<b id="doneNo"></b></div>
         <p id="doneMsg"></p>
-        <p class="hint" style="text-align:left">お問い合わせの際は、上の受付番号をお知らせください。番号をメモするか、この画面を保存（スクリーンショット）しておくと便利です。</p>
+        <p class="hint">お問い合わせの際は、上の受付番号をお知らせください。番号をメモするか、この画面を保存（スクリーンショット）しておくと便利です。</p>
       </div>
     </div>
-    <div class="card"><h2>ご注文の控え</h2><div id="doneSum"></div></div>
+    <h1>ご注文の控え</h1>
+    <div id="doneSum"></div>
   </section>
 
+  <!-- 画面の下の帯 -->
+  <div class="dock" id="dock" hidden><div class="in">
+    <div><div class="n" id="dockN"></div><div class="y"><span id="dockY"></span><small>税込</small></div></div>
+    <button type="button" class="btn" id="next"></button>
+  </div></div>
+  <div id="toast" role="status" hidden></div>
+
   <!-- 写真を大きく見る -->
-  <div id="zoom" hidden><img id="zoomImg" alt=""><p id="zoomCap"></p><button type="button" id="zoomClose">とじる</button></div>
+  <div id="zoom" role="dialog" aria-modal="true" aria-labelledby="zoomCap" hidden><div class="box">
+    <img id="zoomImg" alt=""><h3 id="zoomCap"></h3><p class="y" id="zoomY"></p>
+    <button type="button" class="btn" id="zoomAdd">この商品を選ぶ</button>
+    <button type="button" class="btn ghost" id="zoomClose">とじる</button>
+  </div></div>
 
   <div class="phone" id="phone" hidden>
     <p>お電話でのご注文・お問い合わせ</p>
@@ -429,7 +467,6 @@ window.__main = (function () {
   function labelOf(it) { return (it && it.colorLabel) || '色'; }     // 色でないもの（種類など）を選ぶ商品は、見出しが変わる
   var seq = 0;
   var token = '';         // 同じ注文を二重に送らないための印
-  var sent = null;        // 送った内容（控え用）
   var OTHER = '__other__';
   var HOME = '__home__';
 
@@ -474,9 +511,10 @@ window.__main = (function () {
     $('fDeliv').addEventListener('input', function () { $('wHall').classList.remove('bad'); });
   })();
 
-  // 商品（分類ごとに、2列で並べる）
+  // 商品の一覧（分類のボタンでしぼり、並び順を変えられる。札は最初に1回だけ作って並べかえる）
   var wantPhoto = !!B.photos || B.items.some(function (it) { return !!it.img; });
   var tiles = [];           // 商品ごとの写真の枠
+  var srcs = [];            // 商品ごとの、出せた写真（札・種類と確認の小さい写真に使う）
   var okSrc = function (u) { return /^data:image\/(jpeg|png|gif|webp);base64,/.test(u) || /^https:\/\//.test(u) || u.indexOf(location.origin + '/') === 0; };
   function setPhoto(i, src) {
     var t = tiles[i];
@@ -486,80 +524,125 @@ window.__main = (function () {
     var im = el('img');
     im.alt = B.items[i].name; im.referrerPolicy = 'no-referrer';
     im.onerror = function () { noPhoto(i); };
-    im.src = src;
+    im.src = src; srcs[i] = src;
     t.textContent = '';
     t.appendChild(im);
-    t.appendChild(el('span', 'zm', '拡大'));
+    t.appendChild(el('span', 'zm', '拡大 ＋'));
     t.disabled = false;
     t.setAttribute('aria-label', B.items[i].name + ' の写真を大きく見る');
+    miniSync(i);
   }
   function noPhoto(i) {
     var t = tiles[i];
     t.classList.remove('load'); t.classList.add('none');
     t.textContent = '写真準備中'; t.disabled = true;
+    srcs[i] = ''; miniSync(i);
   }
-  var groups = [], gmap = {};
-  B.items.forEach(function (it, i) {
-    var k = it.cat || '';
-    if (!gmap[k]) { gmap[k] = { cat: k, list: [] }; groups.push(gmap[k]); }
-    gmap[k].list.push(i);
-  });
-  groups.forEach(function (g) {
-    if (g.cat && groups.length > 1) {
-      var h = el('h3', 'cat', g.cat);
-      $('items').appendChild(h);
-      if (groups.length > 2 && B.items.length > 8) {
-        var j = el('button', '', g.cat);
-        j.type = 'button';
-        j.appendChild(el('small', '', g.list.length + '種'));
-        j.addEventListener('click', function () {
-          var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          h.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-        });
-        $('jump').appendChild(j);
-        $('jump').hidden = false;
-      }
+  // 小さい写真。写真があとから届いたときは miniSync で入れる
+  function mini(name) {
+    var i = B.items.indexOf(byName[name]), m = el('div', 'mini');
+    m.setAttribute('data-mini', i);
+    miniFill(m, i);
+    return m;
+  }
+  function miniFill(m, i) {
+    m.textContent = '';
+    if (!srcs[i]) return;
+    var im = el('img');
+    im.alt = ''; im.referrerPolicy = 'no-referrer'; im.src = srcs[i];
+    m.appendChild(im);
+  }
+  function miniSync(i) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mini="' + i + '"]'), function (m) { miniFill(m, i); });
+  }
+
+  var cards = B.items.map(function (it, i) {
+    var c = el('article', 'item');
+    if (wantPhoto) {
+      var t = el('button', 'ph load');
+      t.type = 'button'; t.disabled = true;
+      t.addEventListener('click', function () { if (srcs[i]) openZoom(i); });
+      tiles[i] = t;
+      c.appendChild(t);
     }
-    var grid = el('div', g.list.length === 1 ? 'items one' : 'items');
-    g.list.forEach(function (i) {
-      var it = B.items[i];
-      var c = el('div', 'item');
-      if (wantPhoto) {
-        var t = el('button', 'ph load');
-        t.type = 'button'; t.disabled = true;
-        t.addEventListener('click', function () {
-          var im = t.querySelector('img');
-          if (!im) return;
-          $('zoomImg').src = im.src; $('zoomCap').textContent = it.name + '　' + yen(it.price) + '円（税込）';
-          $('zoom').hidden = false;
-        });
-        tiles[i] = t;
-        c.appendChild(t);
-      }
-      var b = el('div', 'b');
-      b.appendChild(el('p', 'nm', it.name));
-      var pr = el('p', 'pr', yen(it.price) + '円');
-      pr.appendChild(el('small', '', '（税込）'));
-      b.appendChild(pr);
-      if (it.desc) b.appendChild(el('p', 'ds', it.desc));
-      if (colorsOf(it).length) b.appendChild(el('p', 'cl', labelOf(it) + '：' + colorsOf(it).join('・') + ' から選べます'));
-      b.appendChild(el('div', 'sp'));
-      var add = el('button', 'btn ghost small', '＋ 追加する');
-      add.type = 'button';
-      add.setAttribute('aria-label', it.name + ' を追加する');
-      add.addEventListener('click', function () { addToCart(it.name); });
-      b.appendChild(add);
-      c.appendChild(b);
-      grid.appendChild(c);
+    var b = el('div', 'b');
+    if (it.cat) b.appendChild(el('p', 'ct', it.cat));
+    b.appendChild(el('h3', 'nm', it.name));
+    var pr = el('p', 'pr', '¥' + yen(it.price));
+    pr.appendChild(el('small', '', '税込'));
+    b.appendChild(pr);
+    if (it.desc) b.appendChild(el('p', 'ds', it.desc));
+    if (colorsOf(it).length) b.appendChild(el('p', 'cl', labelOf(it) + '：' + colorsOf(it).join('・') + ' から選べます'));
+    b.appendChild(el('div', 'sp'));
+    var add = el('button', 'add', '＋ 選ぶ');
+    add.type = 'button';
+    add.setAttribute('aria-label', it.name + ' を選ぶ');
+    add.addEventListener('click', function () { addToCart(it.name); });
+    b.appendChild(add);
+    c.appendChild(b);
+    return c;
+  });
+  var ALL = 'すべて', FIRST = 'スタンド生花';   // 「すべて」の標準の並びでは、スタンド生花を先に出す（試作のとおり）
+  var cat = ALL, cats = [ALL];
+  B.items.forEach(function (it) { if (it.cat && cats.indexOf(it.cat) < 0) cats.push(it.cat); });
+  function renderList() {
+    var o = $('sort').value;
+    var list = B.items.map(function (it, i) { return i; }).filter(function (i) { return cat === ALL || B.items[i].cat === cat; });
+    list.sort(function (a, b) {
+      var x = B.items[a], y = B.items[b], d = 0;
+      if (o) d = o === 'asc' ? x.price - y.price : y.price - x.price;
+      else if (cat === ALL) d = (x.cat === FIRST ? 0 : 1) - (y.cat === FIRST ? 0 : 1);
+      return d || a - b;
     });
-    $('items').appendChild(grid);
+    $('items').textContent = '';
+    list.forEach(function (i) { $('items').appendChild(cards[i]); });
+    $('count').textContent = list.length + ' 商品';
+  }
+  if (cats.length > 2) {
+    cats.forEach(function (k) {
+      var b = el('button', k === cat ? 'on' : '', k);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(k === cat));
+      b.addEventListener('click', function () {
+        cat = k;
+        Array.prototype.forEach.call($('tabs').children, function (x) {
+          x.className = x === b ? 'on' : '';
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        renderList();
+        // 一覧の途中で分類を変えたら、その分類の先頭から見せる
+        if ($('listTop').getBoundingClientRect().top < 0) window.scrollTo(0, window.pageYOffset + $('listTop').getBoundingClientRect().top);
+      });
+      $('tabs').appendChild(b);
+    });
+    $('tools').hidden = false;
+  }
+  $('sort').addEventListener('change', renderList);
+  renderList();
+
+  // 写真を大きく見る
+  var zoomI = -1;
+  function openZoom(i) {
+    var it = B.items[i];
+    zoomI = i;
+    $('zoomImg').src = srcs[i]; $('zoomImg').alt = it.name;
+    $('zoomCap').textContent = it.name; $('zoomY').textContent = '¥' + yen(it.price) + '（税込）';
+    $('zoom').hidden = false;
+    $('zoomClose').focus({ preventScroll: true });
+  }
+  function closeZoom() {
+    if ($('zoom').hidden) return;
+    $('zoom').hidden = true; $('zoomImg').removeAttribute('src');
+    if (tiles[zoomI]) tiles[zoomI].focus({ preventScroll: true });
+  }
+  $('zoom').addEventListener('click', function (ev) { if (ev.target === $('zoom')) closeZoom(); });
+  $('zoomClose').addEventListener('click', closeZoom);
+  $('zoomAdd').addEventListener('click', function () { var n = B.items[zoomI].name; closeZoom(); addToCart(n); });
+  document.addEventListener('keydown', function (ev) {
+    if ($('zoom').hidden) return;
+    if (ev.key === 'Escape') closeZoom();
+    if (ev.key === 'Tab') { ev.preventDefault(); (document.activeElement === $('zoomAdd') ? $('zoomClose') : $('zoomAdd')).focus(); }
   });
-  // 品を選ぶと「ご注文の品」まで下がるので、商品の一覧の上へ戻るボタン
-  $('more').addEventListener('click', function () {
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    $('secItems').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-  });
-  $('zoom').addEventListener('click', function () { $('zoom').hidden = true; $('zoomImg').removeAttribute('src'); });
   if (wantPhoto) {
     B.items.forEach(function (it, i) { if (it.img) setPhoto(i, it.img); else if (!B.photos) noPhoto(i); });
     if (B.photos) {
@@ -586,33 +669,18 @@ window.__main = (function () {
   });
   paySync();
 
-  $('vForm').hidden = false;
-
   /* ── ご注文のお花 ── */
   function addToCart(name) {
-    if (cart.length >= (B.maxItems || 20)) {
-      alertTop('一度にご注文いただけるのは ' + (B.maxItems || 20) + ' 点までです。');
-      return;
-    }
-    var c = { id: ++seq, name: name, color: '', fuda: '' };
-    cart.push(c);
+    var max = B.maxItems || 20;
+    if (cart.length >= max) { toast('一度にご注文いただけるのは ' + max + ' 点までです。'); return; }
+    cart.push({ id: ++seq, name: name, color: '', fuda: '' });
     renderCart();
-    var box = document.querySelector('[data-pick="' + c.id + '"]');
-    if (box) {
-      // 追加できたことと、次にすることを、品の枠の頭に出す（次に品を足す・取り消すと消える）
-      var cs = colorsOf(byName[name]);
-      var msg = el('p', 'added');
-      msg.setAttribute('role', 'status');
-      msg.appendChild(el('b', '', '✓ 追加しました'));
-      msg.appendChild(document.createTextNode(cs.length
-        ? '続いて、' + labelOf(byName[name]) + 'を選び、札に書くお名前をご入力ください。'
-        : '続いて、札に書くお名前をご入力ください。'));
-      box.insertBefore(msg, box.firstChild);
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var ta = box.querySelector('textarea');
-      // 色・種類を選ぶ商品は、先にそれを見てもらう（文字の入力欄を選ぶと、キーボードで色が隠れるため）
-      if (ta && !colorsOf(byName[name]).length) setTimeout(function () { ta.focus({ preventScroll: true }); }, 350);
-    }
+    toast('✓ ' + name + ' を追加しました');
+  }
+  function toast(msg) {
+    $('toast').textContent = msg; $('toast').hidden = false;
+    clearTimeout(toast.tm);
+    toast.tm = setTimeout(function () { $('toast').hidden = true; }, 2400);
   }
 
   function renderCart() {
@@ -620,18 +688,22 @@ window.__main = (function () {
     wrap.textContent = '';
     cart.forEach(function (c, i) {
       var it = byName[c.name];
-      var box = el('div', 'pick');
+      var box = el('article', 'panel pick');
       box.setAttribute('data-pick', c.id);
-      var top = el('div', 'top');
-      var t = el('div', 't', (i + 1) + '点目：' + c.name);
-      t.appendChild(el('span', '', yen(it.price) + '円（税込）'));
-      top.appendChild(t);
+      var top = el('div', 'line');
+      var t = el('div');
+      t.appendChild(el('span', 'pill', (i + 1) + '点目'));
+      t.appendChild(el('h3', '', c.name));
+      t.appendChild(el('span', 'y', '¥' + yen(it.price)));
       var del = el('button', 'del', '取り消す');
       del.type = 'button';
+      del.setAttribute('aria-label', (i + 1) + '点目の ' + c.name + ' を取り消す');
       del.addEventListener('click', function () {
         cart = cart.filter(function (x) { return x.id !== c.id; });
         renderCart();
       });
+      top.appendChild(mini(c.name));
+      top.appendChild(t);
       top.appendChild(del);
       box.appendChild(top);
 
@@ -681,11 +753,7 @@ window.__main = (function () {
       wrap.appendChild(box);
     });
     $('cartEmpty').hidden = cart.length > 0;
-    $('total').hidden = cart.length === 0;
-    $('more').hidden = cart.length === 0 || B.items.length < 2;
-    $('totalN').textContent = '合計 ' + cart.length + ' 点';
-    $('totalY').textContent = yen(cart.reduce(function (s, c) { return s + byName[c.name].price; }, 0));
-    if (cart.length) $('wCart').classList.remove('bad');
+    dockSync();
   }
 
   /* ── 入力のチェック ── */
@@ -731,17 +799,10 @@ window.__main = (function () {
     $('wAddr').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
     setTimeout(function () { $('fAddr').focus({ preventScroll: true }); }, calm ? 0 : 350);
   });
-  function alertTop(msg) {
-    $('formErr').textContent = msg;
-    $('formErr').hidden = false;
-  }
   ['fFamily:wFamily', 'fName:wName', 'fTel:wTel', 'fAddr:wAddr'].forEach(function (p) {
     var a = p.split(':');
     $(a[0]).addEventListener('input', function () { $(a[1]).classList.remove('bad'); });
   });
-
-  // 直し始めたら、ボタンの上の赤い注意は消す
-  $('vForm').addEventListener('input', function () { $('formErr').hidden = true; });
 
   function collect() {
     var sv = $('fHallSel').value;
@@ -757,25 +818,34 @@ window.__main = (function () {
     };
   }
 
-  function validate(d) {
+  // 段階ごとに確かめる。直す所（の一覧）を返す
+  function badCart() {
+    var bad = [];
+    cart.forEach(function (c) {
+      var box = document.querySelector('[data-pick="' + c.id + '"]');
+      var cf = box.querySelector('.fColor'), f = box.querySelector('.fFuda');
+      if (cf) { cf.classList.toggle('bad', !c.color); if (!c.color) bad.push(cf); }
+      f.classList.toggle('bad', !c.fuda.trim());
+      if (!c.fuda.trim()) bad.push(f);
+    });
+    return bad;
+  }
+  function badForm(d) {
     var bad = [];
     var mark = function (id, ng) { $(id).classList.toggle('bad', !!ng); if (ng) bad.push($(id)); };
-    mark('wFamily', !d.family && d.place !== 'home');
     mark('wHall', d.place === 'home' && !d.deliv);
-    mark('wCart', !d.items.length);
-    d.items.forEach(function (it, i) {
-      var box = document.querySelector('[data-pick="' + cart[i].id + '"]');
-      var cf = box.querySelector('.fColor');
-      if (cf) { cf.classList.toggle('bad', !it.color); if (!it.color) bad.push(cf); }
-      var f = box.querySelector('.fFuda');
-      f.classList.toggle('bad', !it.fuda);
-      if (!it.fuda) bad.push(f);
-    });
+    mark('wFamily', !d.family && d.place !== 'home');
     mark('wName', !d.name);
     mark('wTel', !/^\+?[0-9()-]{9,20}$/.test(d.tel) || d.tel.replace(/\D/g, '').length < 9);
     mark('wAddr', needAddr() && !d.addr);
     mark('wPay', payShown() && !d.pay);
     return bad;
+  }
+  function pointOut(bad) {
+    if (!bad.length) return false;
+    toast('赤い所をご確認ください');
+    bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return true;
   }
 
   /* ── 確認・控えの表 ── */
@@ -787,46 +857,100 @@ window.__main = (function () {
   }
   function summary(d) {
     var frag = document.createDocumentFragment();
-    var dl = el('dl', 'sum');
-    var row = function (k, v) { if (!v) return; dl.appendChild(el('dt', '', k)); dl.appendChild(el('dd', '', v)); };
-    row('故人様のお名前（ご葬家名）', d.family);
-    row('お届け先', d.place === 'home' ? 'ご自宅へ配達\n' + d.deliv : d.hall);
-    row(d.place === 'home' ? '配達日' : '配達日（通夜日など）', dateText(d.date));
-    frag.appendChild(dl);
-
-    var total = 0;
+    var p1 = el('div', 'panel'), total = 0;
+    p1.appendChild(el('h2', '', 'ご注文の品'));
     d.items.forEach(function (it, i) {
       var p = byName[it.name].price; total += p;
-      var s = el('div', 'sumItem');
-      s.appendChild(el('div', 't', (i + 1) + '点目：' + it.name + (it.color ? '・' + it.color : '') + '　' + yen(p) + '円'));
-      s.appendChild(el('div', 'f', it.fuda));
-      frag.appendChild(s);
+      var s = el('div', 'sumItem'), ln = el('div', 'line'), t = el('div');
+      t.appendChild(el('span', 'pill', (i + 1) + '点目'));
+      t.appendChild(el('h3', '', it.name));
+      if (it.color) t.appendChild(el('div', '', labelOf(byName[it.name]) + '：' + it.color));
+      t.appendChild(el('span', 'y', '¥' + yen(p)));
+      t.appendChild(el('div', 'f', it.fuda));
+      ln.appendChild(mini(it.name)); ln.appendChild(t);
+      s.appendChild(ln);
+      p1.appendChild(s);
     });
-    var t = el('div', 'total');
-    t.appendChild(el('span', '', '合計 ' + d.items.length + ' 点'));
-    var r = el('span');
-    r.appendChild(el('b', '', yen(total)));
-    r.appendChild(el('small', '', '円（税込）'));
-    t.appendChild(r);
-    frag.appendChild(t);
+    var tt = el('div', 'total');
+    tt.appendChild(el('span', '', '合計 ' + d.items.length + ' 点（税込）'));
+    tt.appendChild(el('b', '', '¥' + yen(total)));
+    p1.appendChild(tt);
+    frag.appendChild(p1);
 
-    var dl2 = el('dl', 'sum');
-    dl = dl2;
+    var p2 = el('div', 'panel'), dl = el('dl', 'sum');
+    var row = function (k, v) {
+      if (!v) return;
+      var r = el('div');
+      r.appendChild(el('dt', '', k)); r.appendChild(el('dd', '', v));
+      dl.appendChild(r);
+    };
+    p2.appendChild(el('h2', '', 'お届け先・ご注文者'));
+    row('お届け先', d.place === 'home' ? 'ご自宅へ配達\n' + d.deliv : d.hall);
+    row('故人様のお名前（ご葬家名）', d.family);
+    row(d.place === 'home' ? '配達日' : '配達日（通夜日など）', dateText(d.date));
     row('ご注文者', d.name + (d.kana ? '（' + d.kana + '）' : ''));
     row('会社・団体名', d.company);
     row('電話番号', d.tel);
     row('ご住所', d.addr);
     row('お支払い方法', d.pay);
     row('ご要望・連絡事項', d.note);
-    frag.appendChild(dl2);
+    p2.appendChild(dl);
+    frag.appendChild(p2);
     return frag;
   }
 
-  function show(id) {
-    ['vForm', 'vConfirm', 'vDone'].forEach(function (v) { $(v).hidden = v !== id; });
-    try { window.scrollTo(0, 0); } catch (e) {}
-    document.querySelector('header').scrollIntoView();
+  /* ── 画面の切りかえ（0 商品選び → 1 札・種類 → 2 お届け先 → 3 確認 → 4 完了） ── */
+  var VIEWS = ['vItems', 'vCart', 'vForm', 'vConfirm', 'vDone'];
+  var NEXT = ['選んだ商品を確認 →', 'お届け先を入力 →', '注文内容を確認 →', 'この内容で注文する'];
+  var cur = 0, busy = false, listY = 0;
+  function dockSync() {
+    var sum = cart.reduce(function (s, c) { return s + byName[c.name].price; }, 0);
+    $('cartN').textContent = cart.length;
+    $('cartBtn').hidden = cur === 4;
+    $('dockN').textContent = (cur === 0 ? '選択中 ' : '合計 ') + cart.length + ' 点';
+    $('dockY').textContent = '¥' + yen(sum);
+    $('dock').hidden = cur === 4;
+    $('next').disabled = busy || !cart.length;
+    $('next').textContent = busy ? '送信しています…' : NEXT[cur] || '';
   }
+  function show(n) {
+    if (cur === 0 && n !== 0) listY = window.pageYOffset;
+    var back = n === 0 && cur !== 0;
+    cur = n;
+    VIEWS.forEach(function (v, i) { $(v).hidden = i !== n; });
+    Array.prototype.forEach.call($('steps').children, function (li, i) {
+      li.className = i === n ? 'on' : i < n ? 'past' : '';
+      if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    $('toast').hidden = true;
+    dockSync();
+    // 商品選びに戻ったときは、さっき見ていた所へ。ほかは画面のいちばん上から
+    window.scrollTo(0, back ? listY : 0);
+    if (!back) document.querySelector('header').scrollIntoView();
+  }
+  // スマホの「戻る」で、入力した内容が消えずに1つ前の段階へ戻るようにする（進むたびに履歴を1つ足す）
+  function hist(f) { try { f(window.history); } catch (e) {} }
+  function forward(n) { show(n); hist(function (h) { h.pushState({ step: n }, ''); }); }
+  function goBack(n) {
+    var d = n - cur;
+    if (busy || d >= 0) return;
+    show(n);
+    hist(function (h) { h.go(d); });
+  }
+  window.addEventListener('popstate', function (ev) {
+    var n = ev.state && ev.state.step;
+    if (typeof n !== 'number' || cur === 4 || n === cur) return;
+    if (busy) { hist(function (h) { h.pushState({ step: cur }, ''); }); return; }   // 送っている間は動かさない
+    if (!$('zoom').hidden) closeZoom();
+    if (n > cur) { hist(function (h) { h.go(cur - n); }); return; }                  // 「進む」は使わない（入力の確かめを通すため）
+    show(n);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (b) {
+    b.addEventListener('click', function () { goBack(+b.getAttribute('data-back')); });
+  });
+  $('cartBtn').addEventListener('click', function () {
+    if (cur === 0) { if (cart.length) forward(1); else toast('まだ商品を選んでいません'); } else goBack(1);
+  });
 
   function newToken() {
     var a = new Uint8Array(16);
@@ -834,40 +958,36 @@ window.__main = (function () {
     return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
   }
 
-  /* ── 流れ：入力 → 確認 → 送信 → 完了 ── */
+  /* ── 流れ：商品選び → 札・種類 → お届け先 → 確認 → 送信 → 完了 ── */
   var pending = null;
-  $('vForm').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var d = collect();
-    var bad = validate(d);
-    if (bad.length) {
-      alertTop('入力もれがあります。赤い所をご確認ください。');
-      bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    $('formErr').hidden = true;
-    pending = d;
-    token = newToken();       // 内容を直したら、新しい注文として扱う
-    $('sum').textContent = '';
-    $('sum').appendChild(summary(d));
-    $('sendErr').hidden = true;
-    show('vConfirm');
+  $('vForm').addEventListener('submit', function (ev) { ev.preventDefault(); });
+  $('next').addEventListener('click', function () {
+    if (busy || !cart.length) return;
+    if (cur === 0) forward(1);
+    else if (cur === 1) { if (!pointOut(badCart())) forward(2); }
+    else if (cur === 2) {
+      var d = collect();
+      if (pointOut(badForm(d))) return;
+      pending = d;
+      token = newToken();       // 内容を直したら、新しい注文として扱う
+      $('sum').textContent = '';
+      $('sum').appendChild(summary(d));
+      $('sendErr').hidden = true;
+      forward(3);
+    } else if (cur === 3) send();
   });
 
-  $('bBack').addEventListener('click', function () { show('vForm'); });
-
-  $('bSend').addEventListener('click', function () {
+  function send() {
     if (!pending) return;
-    var btn = $('bSend');
-    btn.disabled = true; $('bBack').disabled = true;
-    btn.textContent = '送信しています…';
-    $('sendErr').hidden = true;
     var d = pending;
     var payload = JSON.parse(JSON.stringify(d));
     payload.token = token;
+    busy = true; $('bBack').disabled = true; $('cartBtn').disabled = true;
+    $('sendErr').hidden = true;
+    dockSync();
+    var end = function () { busy = false; $('bBack').disabled = false; $('cartBtn').disabled = false; dockSync(); };
     var fail = function (msg) {
-      btn.disabled = false; $('bBack').disabled = false;
-      btn.textContent = 'この内容で注文する';
+      end();
       $('sendErr').textContent = msg || '送信できませんでした。電波のよい所でもう一度お試しいただくか、お電話でご注文ください。';
       $('sendErr').hidden = false;
       $('sendErr').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -875,15 +995,23 @@ window.__main = (function () {
     google.script.run
       .withSuccessHandler(function (res) {
         if (!res || !res.ok) { fail(res && res.msg); return; }
-        sent = d; pending = null;
+        end(); pending = null;
         $('doneNo').textContent = res.no;
         $('doneMsg').textContent = B.done || '';
         $('doneSum').textContent = '';
         $('doneSum').appendChild(summary(d));
-        show('vDone');
+        show(4);
       })
       .withFailureHandler(function () { fail(''); })
       .submitOrder(payload);
+  }
+
+  $('steps').hidden = false;
+  hist(function (h) { h.scrollRestoration = 'manual'; h.replaceState({ step: 0 }, ''); });
+  renderCart();
+  show(0);
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted) dockSync();
   });
 });
 window.__load();
